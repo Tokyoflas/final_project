@@ -36,21 +36,21 @@ all_backtest_results = {}
 plot_data_5day = {}
 
 
-def evaluate(y_true, y_pred):
+def evaluate(y_true, y_pred):  # 定义评估函数
     mae = mean_absolute_error(y_true, y_pred)
     rmse = np.sqrt(mean_squared_error(y_true, y_pred))
     mape = np.mean(np.abs((y_true - y_pred) / (y_true + 1e-8))) * 100
     return mae, rmse, mape
 
 
-def calculate_directional_accuracy(y_true, y_pred):
+def calculate_directional_accuracy(y_true, y_pred): # 计算方向准确率
     true_dir = np.sign(y_true)
     pred_dir = np.sign(y_pred)
     correct = np.sum(true_dir == pred_dir)
     return correct / len(y_true) if len(y_true) > 0 else 0
 
 
-def calculate_precision_metrics(y_true, y_pred):
+def calculate_precision_metrics(y_true, y_pred):  #  计算上涨/下跌预测精度
     true_dir = np.sign(y_true)
     pred_dir = np.sign(y_pred)
     up_mask = pred_dir > 0
@@ -64,7 +64,7 @@ def calculate_precision_metrics(y_true, y_pred):
     return up_prec, down_prec
 
 
-def tune_arima(series):
+def tune_arima(series): # ARIMA自动调参
     arima_model = auto_arima(
         series, start_p=0, max_p=5, start_q=0, max_q=5,
         d=None, seasonal=False, trace=True, error_action="ignore",

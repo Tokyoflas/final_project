@@ -15,9 +15,9 @@ def backtest(df_slice, signals, initial_capital=1_000_000):
     """
     capital = float(initial_capital)
     position = 0.0
-    cash = capital
+    cash = capital #现金余额
     buy_pending = False
-    shares = 0
+    shares = 0  # 持股数量
 
     commission_rate = 0.0003
     stamp_duty_rate = 0.001
@@ -129,7 +129,7 @@ def backtest(df_slice, signals, initial_capital=1_000_000):
 
     # ========== 绩效指标 ==========
     final_value = equity_curve[-1]
-    total_return = (final_value - initial_capital) / initial_capital
+    total_return = (final_value - initial_capital) / initial_capital  # 总收益率 = （最终价值-初始资金）/初始资金
     n_days = len(equity_curve) - 1
     annual_return = (1 + total_return) ** (252 / n_days) - 1 if n_days > 0 else 0
     annual_volatility = np.std(daily_returns) * np.sqrt(252) if daily_returns else 0

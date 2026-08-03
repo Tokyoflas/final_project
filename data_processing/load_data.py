@@ -20,8 +20,8 @@ def load_data():
         raise
 
     df[cfg.date_col] = df[cfg.date_col].astype(str) # 数据转换：日期列转换成字符串
-    df[cfg.date_col] = pd.to_datetime(df[cfg.date_col], format="%Y%m%d") # 再将字符串转换为标准日期格式：datetime
-    df = df.sort_values(cfg.date_col) # 排序
+    df[cfg.date_col] = pd.to_datetime(df[cfg.date_col], format="%Y%m%d") # 再将字符串转换为datetime格式来进行排序等操作
+    df = df.sort_values(cfg.date_col) # 排序，保证数据有序
     df.set_index(cfg.date_col, inplace=True) # 将日期设为dataframe的索引，方便后续各种处理
 
     logger.info(f"数据加载完成，数据量：{len(df)} 行")

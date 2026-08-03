@@ -8,12 +8,9 @@ plt.rcParams['figure.dpi'] = 150
 plt.rcParams['savefig.dpi'] = 300
 
 
-# ========== 原有函数（完全保留，兼容旧代码）==========
 def plot_loss_curves(loss_recorder):
     """
     绘制训练过程中训练损失和验证损失随Epoch变化的曲线
-    原有函数，保持复数形式名称以兼容旧代码
-    loss_recorder 格式: {model_name: {step: {'train': [...], 'test': [...]}}}
     """
     for model_name in loss_recorder:
         for step in loss_recorder[model_name]:

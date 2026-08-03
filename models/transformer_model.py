@@ -4,12 +4,12 @@ import math
 
 
 class PositionalEncoding(nn.Module):
-    """正弦-余弦位置编码（无需训练参数，适合小数据集）"""
+    """正弦-余弦位置编码优点：能够通过相似度识别远近"""
 
     def __init__(self, d_model, max_len=5000):
         super().__init__()
-        pe = torch.zeros(max_len, d_model)
-        position = torch.arange(0, max_len, dtype=torch.float).unsqueeze(1)
+        pe = torch.zeros(max_len, d_model) # 存储位置编码的矩阵
+        position = torch.arange(0, max_len, dtype=torch.float).unsqueeze(1) # 创建位置索引张量
         div_term = torch.exp(torch.arange(0, d_model, 2).float() * (-math.log(10000.0) / d_model))
         pe[:, 0::2] = torch.sin(position * div_term)
         pe[:, 1::2] = torch.cos(position * div_term)
@@ -48,9 +48,9 @@ class TransformerModel(nn.Module):
 
         # Transformer编码器层（单头注意力 + 128维前馈网络）
         encoder_layer = nn.TransformerEncoderLayer(
-            d_model=d_model,
-            nhead=num_heads,
-            dim_feedforward=128,  # 论文指定128维前馈网络
+            d_model=d_model, # 输入/输出维度
+            nhead=num_heads, # 注意力头数
+            dim_feedforward=128,  # 128维前馈网络
             dropout=dropout,
             batch_first=True
         )

@@ -23,18 +23,18 @@ class ARIMAModel:
         self.results = None
         self._last_train_data = None
 
-    def auto_select_order(self, train_data):
+    def auto_select_order(self, train_data): # 自动选参
         """AIC准则自动选择最优(p,d,q)"""
         stepwise_fit = auto_arima(
             train_data,
             start_p=0, max_p=5,
             start_q=0, max_q=5,
             d=None,  # 自动确定差分阶数
-            seasonal=False,
+            seasonal=False,  # no季节性模型
             trace=False,
-            suppress_warnings=True,
+            suppress_warnings=True,  # 步进搜索，快于网格搜索（grid search）
             error_action='ignore',
-            stepwise=True,
+            stepwise=True, #步进搜索策略
             information_criterion='aic'
         )
         return stepwise_fit.order

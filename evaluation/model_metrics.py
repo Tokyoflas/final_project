@@ -15,8 +15,8 @@ def calculate_metrics(y_true, y_pred):
     y_pred = np.array(y_pred).ravel()
 
     # 误差指标
-    mae = mean_absolute_error(y_true, y_pred)
-    rmse = np.sqrt(mean_squared_error(y_true, y_pred))
+    mae = mean_absolute_error(y_true, y_pred) # 平均绝对误差
+    rmse = np.sqrt(mean_squared_error(y_true, y_pred)) # 均方根误差
 
     # MAPE：平均绝对百分比误差（处理零值）
     with np.errstate(divide='ignore', invalid='ignore'):

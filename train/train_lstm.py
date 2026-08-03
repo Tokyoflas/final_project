@@ -12,34 +12,23 @@ logger = logging.getLogger(__name__)
 
 def focal_loss(y_pred, y_true, alpha=0.25, gamma=2.0):
     """
-    Focal Loss：解决类别不平衡 + 惩罚"懒惰"预测（输出常数）
-
-    核心机制：
-    - 对容易分类的样本（概率接近真实标签）降低权重
-    - 对困难样本（概率远离真实标签）增加权重
-    - 当模型输出常数（如全0.52）时，所有样本都是"容易"的，总损失很小
-      → Focal Loss通过(1-p)^gamma放大这种惩罚
-
-    :param y_pred: 模型预测概率 [N], 范围(0,1)
-    :param y_true: 真实标签 [N], 0或1
-    :param alpha: 类别权重（0.25=给少数类更高权重）
-    :param gamma: 聚焦参数（2.0=强烈惩罚容易样本）
+定义 Focal Loss 函数，这是针对类别不平衡问题的损失函数改进。在股票涨跌预测中，涨跌样本可能不均衡，且模型倾向于输出接近 0.5 的'懒惰'预测。
     """
-    # BCE
+    # 计算BCE损失
     bce = torch.nn.functional.binary_cross_entropy(y_pred, y_true, reduction='none')
 
     # p_t：当y_true=1时取y_pred，当y_true=0时取(1-y_pred)
     p_t = y_true * y_pred + (1 - y_true) * (1 - y_pred)
 
     # Focal weight：(1-p_t)^gamma
-    # 当p_t接近1（容易分类）时，权重接近0 → 大幅惩罚
-    # 当p_t接近0（困难分类）时，权重接近1 → 正常惩罚
+    # 当p_t接近1（容易分类）时，权重接近0 → 降低损失贡献
+    # 当p_t接近0（困难分类）时，权重接近1 → 保持正常损失
     weight = (1 - p_t) ** gamma
 
     # alpha权重
     alpha_t = y_true * alpha + (1 - y_true) * (1 - alpha)
 
-    loss = torch.mean(alpha_t * weight * bce)
+    loss = torch.mean(alpha_t * weight * bce) # 综合了类别平衡和难易样本加权
     return loss
 
 
@@ -68,7 +57,7 @@ def train_lstm(X_train, y_train, X_test=None, y_test=None,
     test_losses = []
 
     for epoch in range(150):
-        optimizer.zero_grad()
+        optimizer.zero_grad() # Adam优化器
         output = model(X_train)  # [batch, 1], 范围(0,1)
 
         # 使用Focal Loss
